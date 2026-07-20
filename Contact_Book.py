@@ -20,6 +20,45 @@
 # (this can be an exact match or, for an extra challenge, allow partial matches). If no match is found, inform the user.
 # 4. Delete a Contact: Ask the user for the name of the contact to delete. If the contact exists, remove it from the list and confirm deletion. If it doesn’t exist, print a message stating so.
 # 5. Exit: Exit the program.
+#
+#
+# ------------------------------------------------
+#     Program structure
+# ------------------------------------------------
+#    Main 
+#       USR_menu()
+#           - ADD_contact(ContactBook):
+#                   -Arg: {ContactBook}
+#                   -Return
+#                           - True: if successful add
+#                           - False: if entry already existed
+#
+#           - VIEW_contacts(ContactBook):
+#                   -Arg: {ContactBook}
+#                   -Return
+#                           - True: if successful displayed contacts
+#                           - False: if Contact Book is empty
+#
+#           - SEARCH_contact(ContactBook):
+#                   -Arg: {ContactBook}
+#                   -Return (None)  # can be added later for more error checking
+#                          
+#           - DELETE_contact(ContactBook):
+#                   -Arg: {ContactBook}
+#                   -Return (None)  # can be added later for more error checking
+#
+#           - Exit program
+
+#
+#
+# ------------------------------------------------
+#     Challenges
+# ------------------------------------------------
+# 1. figuring out how to count the number of digis in the interger that enter for phone number
+# 2. figuring out how to Check to see if any numbers were entered in  the USER_name string
+# 2. refrshing the menu display after a correct entry was entered to that the next prompt came after the menu
+
+#              
 
 
 #ContactBook = {}
@@ -76,7 +115,7 @@ def ADD_contact(ContactBook):
     VALID_name = False
     VALID_phone = False
 #
-# Verify that valid name was entered
+# Verify that a valid string without numbers was entered
 # 
     while not VALID_name: 
         USR_name  = input ("please enter name: ")
@@ -88,7 +127,7 @@ def ADD_contact(ContactBook):
             VALID_name = True
 
 #
-# Verify that valid phone number was entered
+# Verify that valid 10 digit interger for the phone number was entered
 #
     while not VALID_phone:
         
@@ -134,7 +173,9 @@ def VIEW_contacts(ContactBook):
         print ("\nContact Book is empty")
         return False
 
+# a function to sort dictionary can be added latter here
 
+# cycle through the dictionary list and display each entry
     for USR_name in ContactBook:
           if USR_name in ContactBook:
             print(USR_name, "->", ContactBook[USR_name])
@@ -190,7 +231,7 @@ def USR_menu():
             #
                 if MENU_selection == 1:
                     ADD_contact(ContactBook)
-                    break
+                    break   # The break after these success function call, cause the menu to be redisplayed
                 elif MENU_selection == 2:
                     VIEW_contacts(ContactBook)
                     break
